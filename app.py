@@ -127,15 +127,16 @@ with st.expander("So funktioniert die Impfung", expanded=True):
 | Strategie | Was sie wissen muss | Abfragen (Erwartung) |
 |---|---|---|
 | **Zufall** | nichts | 0 |
-| **Bekannte** (Cohen u. a. 2003) | die Partner eines Zufallsbetriebs | 2 je Impfung |
-| **Bekannte (Nachbar mit höchstem Grad)** | Partner des Zufallsbetriebs und deren Partnerzahl | 1 + Partner des Zufallsbetriebs je Impfung |
+| **Bekannte** (Cohen u. a. 2003) | die Partner eines Zufallsbetriebs | 2 je Impfung (ohne Fehlversuche) |
+| **Bekannte (Nachbar mit höchstem Grad)** | Partner des Zufallsbetriebs und deren Partnerzahl | 1 + Partner des Zufallsbetriebs je Impfung (ohne Fehlversuche) |
 | **Grad** | die Partnerzahl jedes Betriebs | *n* |
 | **Grad adaptiv** | das ganze Netz, laufend neu gezählt | *n* + *m* |
 | **Betweenness** | das ganze Netz | *n* + *m* |
 | **Kernzahl** | das ganze Netz | *n* + *m* |
         """
     )
-    st.caption("Die Abfragen sind eine Zählung, kein Maß der Güte: *n* Betriebe, *m* Partnerschaften.")
+    st.caption("Die Abfragen sind eine Zählung, kein Maß der Güte: *n* Betriebe, *m* Partnerschaften. Fehlversuche (schon gesicherter Partner gezogen) zählen nicht mit: im skalenfreien Netz "
+               "(n = 150, Seed 35) wären es bei „Bekannte“ bei 10 % Impfanteil knapp 10 %, bei 40 % rund 55 % mehr.")
 
 st.caption("🔗 Die Adresszeile oben spiegelt Ihre aktuelle Konfiguration wider – einfach kopieren, um ein Netz zu teilen.")
 
@@ -172,7 +173,7 @@ m1, m2, m3, m4 = st.columns(4)
 m1.metric("Betriebe / Partnerschaften", f"{an.inst.n} / {an.inst.m}")
 m2.metric("Übertragungswahrscheinlichkeit p", de(an.p, 3), delta=f"Ausbreitungsstärke {settings.strength} %", delta_color="off")
 m3.metric(f"Ausbruchsgröße mit {an.k} Impfungen", f"{pct(an.value(strategy), 1)} %", delta=f"{pct(an.value(strategy) - an.base, 1)} Prozentpunkte gegen ohne Impfung", delta_color="inverse")
-m4.metric("Wissen (Abfragen)", de(an.cost, 0), delta="im Mittel", delta_color="off")
+m4.metric("Wissen (Abfragen)", de(an.cost, 0), delta="ohne Fehlversuche" if strategy in (C.S_ACQ, C.S_ACQ_HUB) else "im Mittel", delta_color="off")
 st.markdown(f"**{strategy}: die {an.k} gesicherten Betriebe** (rot umrandet; Farbe der übrigen = Wahrscheinlichkeit, im Ausbruch befallen zu werden)")
 st.plotly_chart(build_network(an.inst, an.risk, an.vaccinated, strategy), width="stretch", key="net_chart")
 st.markdown("**Alle Strategien im Vergleich** (derselbe Satz Schnappschüsse; Strategien mit Zufall als Mittel über mehrere Ziehungen)")
@@ -276,7 +277,7 @@ st.markdown(
 | **Wissen als Zählung** | Die Abfragen sind eine Zählung der gelesenen Betriebe, kein Maß der Güte; Grad, Betweenness und Kernzahl setzen voraus, dass das Netz vollständig bekannt und richtig ist. | – |
 | **Der Befall beginnt in einem zufälligen Ungeimpften** | Beginnt er gezielt in einem Hub, oder in einem gesicherten Betrieb (der dann nichts auslöst), sind die Werte andere. Die Ausbruchsgröße kann bei mehr Impfungen steigen, weil sich die Restgruppe ändert. | Stück 8 (Quellensuche fragt umgekehrt, woher ein Ausbruch kam) |
 | **Statisches Netz** | Die Partnerschaften ändern sich während des Ausbruchs nicht. | Stück 13 (zeitliche Netze) |
-| **Netztypen und Größe** | Die Befunde gelten für diese sechs synthetischen Netztypen bei *n* bis 250 (Median über feste Netze). Der Nachteil der Betweenness im Gitter zeigt sich bei *n* = 250, bei *n* = 150 nicht. | – |
+| **Netztypen und Größe** | Die Befunde gelten für diese sechs synthetischen Netztypen bei *n* bis 250 (Median über feste Netze). Der Nachteil der Betweenness im Gitter zeigt sich bei *n* = 250 (256 Betriebe), bei *n* = 150 (144) nicht systematisch; zwischen den festen Seeds ist das Gitter dasselbe, nur die Ziehungen wechseln. | – |
 | **Exakter Vergleich nur auf winzigen Netzen** | Das Optimum durch Aufzählung braucht kleine Netze (9 Betriebe); auf großen ist Greedy nicht gerechnet. | – |
 | **Modellbefund** | Die Demo zeigt Verhalten im Modell, nicht die Wirkung einer Maßnahme in der Wirklichkeit. | – |
 """
@@ -304,7 +305,7 @@ gesichert: Betriebe mit vielen Partnern werden öfter als Partner eines Zufallsb
 **Rechenweg.** Für jede Wahlreihenfolge werden alle Impfanteile mit einer einzigen Rechnung je Schnappschuss bestimmt: zunächst sind alle gewählten Betriebe geimpft, dann werden sie in umgekehrter Reihenfolge wieder eingesetzt und die Komponenten mit Union-Find zusammengeführt.
 
 **Literatur.**
-- Pastor-Satorras, R., Vespignani, A. (2002): *Immunization of complex networks.* Physical Review E 65, 036104.
+- Pastor-Satorras, R., Vespignani, A. (2002): *Immunization of complex networks.* Physical Review E 65, 036104. (Rechnet mit dem SIS-Modell, die Demo mit SIR.)
 - Cohen, R., Havlin, S., ben-Avraham, D. (2003): *Efficient immunization strategies for computer networks and populations.* Physical Review Letters 91, 247901.
 - Holme, P. (2004): *Efficient local strategies for vaccination and network attack.* Europhysics Letters 68(6), 908–914.
 - Gallos, L. K., Liljeros, F., Argyrakis, P., Bunde, A., Havlin, S. (2007): *Improving immunization strategies.* Physical Review E 75, 045104(R).

@@ -335,7 +335,8 @@ def order_acquaintance_hub(adj, k, rng):
 
 def knowledge_cost(strategy_name, n, m, k):
     """Erwartete Zahl der Abfragen (Betriebe oder Partnerschaften, deren Daten die Strategie liest): Zufall 0; Bekannte 2 je Impfung; Bekannte mit Hub-Wahl je Impfung 1 + Partner des Zufallsbetriebs
-    (im Mittel 2 m / n); Grad n (alle Partnerzahlen); die übrigen drei brauchen das ganze Netz: n + m. Eine Zählung, kein Maß der Güte."""
+    (im Mittel 2 m / n); Grad n (alle Partnerzahlen); die übrigen drei brauchen das ganze Netz: n + m. Eine Zählung, kein Maß der Güte. Fehlversuche der
+    beiden Bekannten-Strategien (schon Gesicherte gezogen) zählen nicht mit."""
     if strategy_name == "Zufall":
         return 0.0
     if strategy_name == "Bekannte":

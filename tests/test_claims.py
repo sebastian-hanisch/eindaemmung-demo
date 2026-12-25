@@ -6,11 +6,13 @@ fängt die Rundung."""
 
 from functools import lru_cache
 
+import numpy as np
 import pytest
 
 import eid_algorithm as A
 import eid_constants as C
 import eid_evaluation as ev
+from eid_scenario import make_instance
 
 SW = C.SWEEP_SEEDS
 TOL = 0.0006
@@ -544,3 +546,39 @@ def test_preset_help_and_calibration():
     s60 = ev.analyse(ev.Settings(**C.PRESETS["Starke Ausbreitung (60 %)"]))
     assert abs(s60.base - 0.6) < 0.01
     assert A.knowledge_cost(C.S_DEGREE, 150, 444, 15) == 150.0
+
+
+# --- Sätze mit Faktor, Gittergröße und Fehlversuchen ------------------------------------------------------------------------------------------
+
+
+def test_the_degree_rule_beats_random_by_a_factor_of_about_19_to_30_in_heavy_tailed_networks():
+    rows = _e1()
+    ratios = sorted(rows[t]["cells"][C.S_RANDOM][0.1] / rows[t]["cells"][C.S_DEGREE][0.1] for t in (BA, POWER))
+    assert round(ratios[0]) == 19 and round(ratios[1]) == 30
+
+
+def test_the_grid_is_the_same_network_for_every_fixed_seed():
+    for n, nodes in ((250, 256), (150, 144)):
+        nets = [make_instance(GRID, n, 6, s, layout=False).adj for s in SW]
+        assert len(nets[0]) == nodes and all(a == nets[0] for a in nets)
+
+
+@pytest.mark.parametrize("share, low, high", [(0.10, 1.06, 1.12), (0.40, 1.50, 1.60)])
+def test_acquaintance_reads_left_out_of_the_query_count(share, low, high):
+    adj = make_instance(BA, 150, 6, C.DEFAULT_SEED, layout=False).adj
+    k = round(share * len(adj))
+
+    class Counting:
+        def __init__(self, seed):
+            self.rng, self.calls = np.random.default_rng(seed), 0
+
+        def choice(self, items):
+            self.calls += 1
+            return self.rng.choice(items)
+
+    reads = []
+    for seed in range(400):
+        counting = Counting(seed)
+        A.order_acquaintance(adj, k, counting)
+        reads.append(counting.calls)          # je Versuch zwei Ziehungen: Betrieb und Partner
+    assert low < sum(reads) / len(reads) / A.knowledge_cost(C.S_ACQ, len(adj), 0, k) < high

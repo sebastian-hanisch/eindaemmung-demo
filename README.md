@@ -13,9 +13,9 @@ In einem Netz von Subunternehmern und Lieferanten breitet sich ein Befall über 
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
-- **Wissen lohnt am stärksten in Netzen mit stark schwankendem Grad (Faktor 20 bis 30):** bei 10 % Impfanteil und 30 % Ausbreitungsstärke bleiben in den beiden Netzen mit schwankendem Grad (Potenzgesetz, skalenfrei) 0,7 % bzw. 1,1 % Ausbruchsgröße mit der Gradregel, mit Zufall 22,5 % bzw. 20,8 %. Im Zufallsnetz (15,9 auf 5,6 %), in Verbünden (15,4 auf 5,2 %) und im Ring (12,2 auf 6,2 %) halbiert bis drittelt die Gradregel die Ausbruchsgröße; im Gitter bringt sie kaum etwas (10,3 % gegen 12,3 %).
-- **Die Bekannten-Impfung (zufälliger Partner eines Zufallsbetriebs) kommt nicht nahe an die Gradregel** (anders als die Plan-Vermutung nach Cohen u. a.): im skalenfreien Netz 8,1 % gegen 20,8 % (Zufall) und 1,1 % (Grad), sie schließt 64 % der Lücke; im Zufallsnetz nur 22 %. **Wählt man unter den Partnern den mit den meisten Partnern** (Variante nach Holme 2004 und Gallos u. a. 2007), sind es 97 % bzw. 86 % der Lücke.
-- **Die Gradregel gewinnt nicht überall gleich:** im Gitter wird sie nur wenig besser als Zufall, und die **Betweenness ist dort schlechter als Zufall** (15,0 % gegen 12,3 % bei 10 % Impfanteil, bei *n* = 250 in allen acht Netzen; bei *n* = 150 ist der Unterschied nicht systematisch).
+- **Wissen lohnt am stärksten in Netzen mit stark schwankendem Grad (Faktor rund 19 bis 30):** bei 10 % Impfanteil und 30 % Ausbreitungsstärke bleiben in den beiden Netzen mit schwankendem Grad (Potenzgesetz, skalenfrei) 0,7 % bzw. 1,1 % Ausbruchsgröße mit der Gradregel, mit Zufall 22,5 % bzw. 20,8 %. Im Zufallsnetz (15,9 auf 5,6 %), in Verbünden (15,4 auf 5,2 %) und im Ring (12,2 auf 6,2 %) halbiert bis drittelt die Gradregel die Ausbruchsgröße; im Gitter bringt sie kaum etwas (10,3 % gegen 12,3 %).
+- **Die Bekannten-Impfung (zufälliger Partner eines Zufallsbetriebs) kommt nicht nahe an die Gradregel** (anders als im Plan vermutet): im skalenfreien Netz 8,1 % gegen 20,8 % (Zufall) und 1,1 % (Grad), sie schließt 64 % der Lücke; im Zufallsnetz nur 22 %. **Wählt man unter den Partnern den mit den meisten Partnern** (bei Holme 2004 die Strategie „DEG“; die Demo überspringt dabei schon Gesicherte), sind es 97 % bzw. 86 % der Lücke. Gallos u. a. 2007 schlagen etwas anderes vor: nach einem Partner fragen, der besser vernetzt ist als man selbst oder über einer Schwelle liegt.
+- **Die Gradregel gewinnt nicht überall gleich:** im Gitter wird sie nur wenig besser als Zufall, und die **Betweenness ist dort schlechter als Zufall** (15,0 % gegen 12,3 % bei 10 % Impfanteil, bei *n* = 250, also 256 Betrieben, in acht von acht Läufen; bei *n* = 150, also 144 Betrieben, ist der Unterschied nicht systematisch). Das Gitter ist dabei in allen acht Läufen dasselbe, nur die Zufallsziehungen wechseln.
 - **Die Kernzahl (Stück 1) ist als Impfregel in skalenfreien Netzen so schwach wie Zufall** (20,1 % gegen 20,8 %), im Potenzgesetz-Netz brauchbar (1,1 %).
 - **Die adaptive Gradregel hilft relativ gerechnet am deutlichsten im Ring und in Verbünden** (je etwa 17 %: Ring 5,1 % gegen 6,2 %, Verbünde 4,3 % gegen 5,2 %), im Gitter 12 % (9,1 % gegen 10,3 %), kaum in Netzen mit schwankendem Grad (0 bis 5 %).
 - **Die Ausbruchsgröße fällt nicht immer mit jeder Impfung** (Korrektur am Plan, der „Impfen schadet nie“ als Eigenschaft vorsah): der Befall beginnt in einem zufälligen **Ungeimpften**; wer einen isolierten Betrieb sichert, ändert die Summe der quadrierten Komponentengrößen nur um 1, nimmt aber einen Startbetrieb mit kleinster Reichweite aus dem Mittel (der Nenner, die Zahl der Ungeimpften, sinkt um 1). Die Summe selbst fällt immer.
@@ -31,7 +31,7 @@ Ungerichtete Netze, jede Partnerschaft überträgt mit gleicher Wahrscheinlichke
 |---|---|
 | **Netze** | Generatoren aus `k-core-demo` (Stück 1) als Kopie: Zufallsnetz, Potenzgesetz-Netz, skalenfrei (BA), Verbünde, Ring mit Abkürzungen, Gitter |
 | **Strategien** | Zufall, Grad, adaptiver Grad, Betweenness (Brandes), Kernzahl, Bekannte, Bekannte mit Hub-Wahl; Ziehungen gemittelt (Zufall und Gleichstände) |
-| **Wissen** | Zählung der abgefragten Betriebe je Strategie (Zufall 0, Bekannte 2 je Impfung, Grad *n*, die übrigen *n* + *m*), kein Maß der Güte |
+| **Wissen** | Zählung der abgefragten Betriebe je Strategie (Zufall 0, Bekannte 2 je Impfung, mit Hub-Wahl 1 + Partner des Zufallsbetriebs je Impfung, Grad *n*, die übrigen *n* + *m*), kein Maß der Güte. Fehlversuche (schon gesicherter Partner gezogen) zählen nicht mit: im skalenfreien Netz (*n* = 150, Seed 35) wären es bei „Bekannte“ bei 10 % Impfanteil knapp 10 %, bei 40 % rund 55 % mehr |
 | **Experiment 1** | Ausbruchsgröße je Strategie und Netztyp bei 5, 10 und 20 % Impfanteil |
 | **Experiment 2** | kleinster Impfanteil, der die Ausbruchsgröße auf höchstens 5 % drückt (bis 40 % gesucht) |
 | **Experiment 3** | Bekannten-Impfung gegen Zufall und Grad im gewählten Netztyp über den Impfanteil |
@@ -40,7 +40,7 @@ Ungerichtete Netze, jede Partnerschaft überträgt mit gleicher Wahrscheinlichke
 
 ## Befunde (gemessen, keine Behauptungen)
 
-Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht festen Netze `SWEEP_SEEDS` je Zelle, *n* = 250, *c* = 6, Ausbreitungsstärke 30 %, wo nichts anderes steht; erwartete Ausbruchsgröße (Anteil der Betriebe), Median über die acht Netze mit je 60 Schnappschüssen und 3 bis 5 Ziehungen je Strategie.
+Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht festen Netze `SWEEP_SEEDS` je Zelle, *n* = 250, *c* = 6, Ausbreitungsstärke 30 %, wo nichts anderes steht; erwartete Ausbruchsgröße (Anteil der Betriebe), Median über die acht Netze mit je 60 Schnappschüssen und 3 bis 5 Ziehungen je Strategie. Beim Gitter ist es achtmal dasselbe Netz (bei *n* = 250 sind es 256 Betriebe, bei *n* = 150 sind es 144); nur Schnappschüsse und Ziehungen wechseln.
 
 | Frage | Befund |
 |---|---|
@@ -52,7 +52,7 @@ Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht fes
 | **Wie weit sind Greedy und Grad vom Optimum?** (kleine Netze, exakt) | siehe Tabelle zu Experiment 5 |
 | **Standardnetz** (Zufallsnetz, *n* = 150, *c* = 6, Seed 35, Ausbreitungsstärke 30 %, 10 % Impfanteil, Zufall) | 450 Kanten, *p* = 0,246; ohne Impfung 30,8 %, mit 15 zufällig gesicherten Betrieben 17,9 %; Grad 9,0 %, die beste Strategie ist der adaptive Grad |
 | **Preset Superspreader** (skalenfrei, *n* = 150, Grad) | 444 Kanten, *p* = 0,239; ohne Impfung 30,5 %, Grad **2,1 %** gegen Zufall 19,5 %; 150 Abfragen |
-| **Preset Nachbarwissen reicht fast** (skalenfrei, Bekannte mit Hub-Wahl) | 3,9 % gegen Grad 2,1 % und Zufall 19,5 %; im Mittel 103,8 Abfragen |
+| **Preset Nachbarwissen reicht fast** (skalenfrei, Bekannte mit Hub-Wahl) | 3,9 % gegen Grad 2,1 % und Zufall 19,5 %; im Mittel 103,8 Abfragen (ohne Fehlversuche) |
 | **Preset Gitter** (*n* = 250, Betweenness, Seed 35) | 705 Kanten (256 Betriebe), *p* = 0,355; ohne Impfung 30,7 %, Betweenness **15,0 %** gegen Zufall 13,0 % und Grad 10,5 % |
 | **Preset Ring** (*n* = 150, adaptiver Grad) | 471 Kanten, *p* = 0,312; ohne Impfung 27,1 %, adaptiver Grad 6,6 % gegen Grad 8,6 % und Zufall 13,8 % |
 | **Preset Starke Ausbreitung** (Potenzgesetz, Ausbreitungsstärke 60 %, Grad) | 416 Kanten, *p* = 0,386; ohne Impfung 60,0 %, Grad **7,5 %** gegen Zufall 46,9 % |
@@ -141,11 +141,11 @@ Alle Zahlen stehen in `tests/test_claims.py`. Netze der Messreihen: die acht fes
 - **Gleiches *p*, ein Schritt ansteckend, vollständig wirksame und sofortige Impfung ohne Kosten je Betrieb.** Mit Genesungsdauer, Wirkung unter 100 % oder Kosten je Betrieb sind die Zahlen andere; die Rangfolge der Strategien wurde nur für die Ausbreitungsstärken 10, 30 und 60 % geprüft.
 - **Der Befall beginnt in einem zufälligen Ungeimpften.** Beginnt er gezielt in einem Hub, sind die Werte andere. Die Ausbruchsgröße kann mit mehr Impfungen steigen (Handbeispiel im Test).
 - **Wissen als Zählung:** die Abfragen sind kein Maß der Güte; Grad, Betweenness und Kernzahl setzen voraus, dass das Netz vollständig bekannt ist.
-- **Synthetische Netze** mit *n* bis 250, Mediane über acht feste Netze; die Streuung zwischen den Netzen ist nicht ausgewiesen. **Der Nachteil der Betweenness im Gitter zeigt sich bei *n* = 250** (acht von acht Netzen, Verhältnis 1,19 bis 1,34 zu Zufall), **bei *n* = 150 nicht systematisch** (vier von acht Netzen schlechter, höchstens 1,07); eine Erklärung ist nicht untersucht.
+- **Synthetische Netze** mit *n* bis 250, Mediane über acht feste Netze; die Streuung zwischen den Netzen ist nicht ausgewiesen. **Der Nachteil der Betweenness im Gitter zeigt sich bei *n* = 250** (256 Betriebe: acht von acht Läufen, Verhältnis 1,19 bis 1,34 zu Zufall), **bei *n* = 150 nicht systematisch** (144 Betriebe: vier von acht Läufen schlechter, höchstens 1,07); das Gitter selbst ist in allen acht Läufen dasselbe. Eine Erklärung ist nicht untersucht.
 - **Exakter Vergleich nur auf winzigen Netzen** (9 Betriebe, 10 Netze); Greedy ist auf großen Netzen nicht gerechnet.
 - **Zufalls-Strategien sind Mittel über wenige Ziehungen** (3 bis 5 in den Experimenten, 3 bis 10 im Hauptlauf).
 - **Experiment 4 rechnet den gewählten Netztyp;** die README nennt die Befunde für skalenfrei, Zufallsnetz, Ring und Gitter.
-- **Literatur:** die bibliografischen Angaben im 📐-Expander sind nachgeschlagen (Pastor-Satorras und Vespignani, PRE 65, 036104; Cohen u. a., PRL 91, 247901; Holme, EPL 68(6), 908–914; Gallos u. a., PRE 75, 045104(R)); die Arbeiten selbst sind nicht vollständig gelesen.
+- **Literatur** (Angaben im 📐-Expander): gelesen als arXiv-Fassungen Cohen u. a. ([cond-mat/0207387](https://arxiv.org/abs/cond-mat/0207387)), Holme ([q-bio/0403021](https://arxiv.org/abs/q-bio/0403021)) und Gallos u. a. ([0704.1589](https://arxiv.org/abs/0704.1589)) ganz; von Pastor-Satorras und Vespignani ([cond-mat/0107066](https://arxiv.org/abs/cond-mat/0107066)) Zusammenfassung, Einleitung und Modell. Pastor-Satorras und Vespignani rechnen mit dem SIS-Modell (ein genesener Betrieb ist wieder anfällig), die Demo mit SIR.
 
 ## Verifikation
 

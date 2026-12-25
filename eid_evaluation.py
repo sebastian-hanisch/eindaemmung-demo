@@ -129,7 +129,8 @@ def verdict_main(an: Analysis) -> tuple[str, str]:
             f"{pct(an.value(st.strategy), 1)} %.")
     rnd = an.value(C.S_RANDOM)
     best = an.best()
-    know = f" Wissen: im Mittel {de(an.cost, 0)} Abfragen."
+    missed = " (ohne Fehlversuche)" if st.strategy in (C.S_ACQ, C.S_ACQ_HUB) else ""
+    know = f" Wissen: im Mittel {de(an.cost, 0)} Abfragen{missed}."
     if st.strategy == C.S_RANDOM:
         return "info", (head + f" Die beste Strategie wäre hier „{best}“ mit {pct(an.value(best), 1)} %" + (f" (Faktor {de(rnd / an.value(best), 1)} besser)." if an.value(best) > 0 and best != C.S_RANDOM else ".") + know)
     mine = an.value(st.strategy)
