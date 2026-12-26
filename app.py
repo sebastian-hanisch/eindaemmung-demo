@@ -112,6 +112,17 @@ Weiter unten: fünf Experimente (**🔬**), der Abschnitt **🚧 Wo die Annahmen
 """
 )
 
+# erklaerseite:einfach:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/ausbreitung-eindaemmen-erklaert.json, nicht von Hand ändern)
+with st.expander("💬 In einfachen Worten"):
+    st.markdown(
+        """
+Ein Befall wandert in einem Netz von Betrieben von Partner zu Partner. Vorab können nur einige Betriebe abgesichert werden, sie stecken sich nicht an und geben nichts weiter. Die Frage ist, welche man wählt und wie viel man dafür über das Netz wissen muss. Die Demo vergleicht Regeln mit verschiedenem Wissen: blindes Wählen, die Frage nach einem Partner eines beliebigen Betriebs, die Zahl der Partner jedes Betriebs und Kennzahlen aus dem ganzen Netz. Sie zeigt, wie groß ein Ausbruch danach im Mittel bleibt. Die Netze sind erfunden, und jede Beziehung überträgt gleich wahrscheinlich.
+
+[Ausführlich und verständlich erklärt, mit Fachteil](https://sebastianhanisch.net/ausbreitung-eindaemmen-erklaert.html)
+        """
+    )
+# erklaerseite:einfach:end
+
 with st.expander("So funktioniert die Impfung", expanded=True):
     st.markdown(
         """
@@ -286,6 +297,29 @@ st.markdown(
 st.markdown("---")
 
 with st.expander("📐 Mathematische Formulierung"):
+    # erklaerseite:lesehilfe:start (erzeugt von tools/set_demo_explainer.py (Website-Repo) aus tools/content/explainers/ausbreitung-eindaemmen-erklaert.json, nicht von Hand ändern)
+    st.markdown(
+        r"""
+**Lesehilfe.** Gegeben ist ein Netz aus Betrieben und Partnerschaften, gesucht ist eine Menge von Betrieben, deren Absicherung einen Ausbruch im Mittel klein hält.
+
+| Symbol | Bedeutung |
+|---|---|
+| $G$ | das Netz |
+| $G_p$ | das Netz, in dem jede Partnerschaft mit Wahrscheinlichkeit p bleibt |
+| $p$ | Wahrscheinlichkeit, dass ein befallener Betrieb einen Partner ansteckt |
+| $n$ | Zahl der Betriebe |
+| $U$ | die abgesicherten (geimpften) Betriebe |
+| $C$ | eine zusammenhängende Gruppe von Betrieben (Komponente) |
+| $s(U)$ | Ausbruchsgröße: mittlerer Anteil der Betriebe, den der Befall erreicht |
+| $N(y)$ | die Partner des Betriebs y |
+| $d_x$ | Zahl der Partner des Betriebs x |
+| $n'$ | Zahl der Betriebe mit mindestens einem Partner |
+| $P(y)$ | Wahrscheinlichkeit, bei der ersten Bekannten-Impfung den Betrieb y zu wählen |
+
+[Schritt für Schritt erklärt, mit Herleitung und Literatur](https://sebastianhanisch.net/ausbreitung-eindaemmen-erklaert.html#fachleute)
+        """
+    )
+    # erklaerseite:lesehilfe:end
     st.markdown(
         r"""
 **Befall als Perkolation.** Jede Kante von $G$ bleibt unabhängig mit Wahrscheinlichkeit $p$; das Ergebnis heißt $G_p$. Sind die Betriebe der Menge $U$ geimpft, wird der Befall in einem zufälligen ungeimpften Betrieb auf dessen Zusammenhangskomponente in $G_p - U$ ausbreiten. Die **Ausbruchsgröße** (Anteil aller Betriebe) ist
